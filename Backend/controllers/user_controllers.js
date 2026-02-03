@@ -68,7 +68,11 @@ export const login = async (req, res, next) => {
 
     sendcookie(user, res, `welcome back,${user.name}`, 201);
   } catch (e) {
-    throw next(e);
+    console.error("LOGIN ERROR 👉", e);
+    return res.status(500).json({
+      success: false,
+      message: e.message,
+    });
   }
 };
 
@@ -88,8 +92,12 @@ export const register = async (req, res, next) => {
 
     sendcookie(user, res, "successfully registered", 201);
   } catch (e) {
-    throw next(e);
-  }
+  console.error("REGISTER ERROR 👉", e);
+  return res.status(500).json({
+    success: false,
+    message: e.message,
+  });
+}
 };
 
 export const getMyprofile = async (req, res, next) => {

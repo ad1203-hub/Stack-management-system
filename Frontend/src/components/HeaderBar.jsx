@@ -2,9 +2,9 @@ import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import adminLogo from "../assets/admin-logo.svg";
 import userLogo from "../assets/user-logo.svg";
-import axios from "axios";
 
-function HeaderBar({ user }) {
+function HeaderBar({ user = {} }) 
+ {
   const [showMenu, setShowMenu] = useState(false);
   const navigator = useNavigate();
 
@@ -26,21 +26,24 @@ function HeaderBar({ user }) {
         <header className="bg-gray-800">
           <div className="px-6 py-3 bg-white shadow-md grid grid-cols-10 fixed top-0 right-0 left-0 z-10 items-center">
             <h1 className="text-xl font-semibold col-span-2">
-              Inventory Management
+              StockFlow – Inventory Dashboard
             </h1>
             <div className="col-span-6"></div>
             <div className="col-span-2 flex items-center justify-end">
               <div className="flex items-center">
                 <img
-                  src={user.role === "user" ? userLogo : adminLogo}
+                  src={(user && user.role === "user") ? userLogo : adminLogo}
+
                   alt="User Logo"
                   className="h-10 w-10 rounded-full border-4 border-green-600 bg-green-300 p-1"
                 />
                 <div className="ml-3">
                   <h3 className="text-lg text-neutral-900 font-semibold">
-                    {user.name}
+                    {user && user.name}
+
                   </h3>
-                  <span className="text-sm text-neutral-500">{user.email}</span>
+                  <span className="text-sm text-neutral-500">{user && user.email}
+                  </span>
                 </div>
               </div>
               <button

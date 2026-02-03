@@ -15,13 +15,18 @@ function WarrantyExpiringProductsTablesComponent({ uid }) {
 
   const fetchInventory = async () => {
     try {
-      const { data } = await axios.get(`${SERVER_URL}/api/v1/analytics/expiring`, {
-        withCredentials: true,
-        headers: {
-          "Content-Type": "application/json",
-        },
-      });
-      setInventoryData(data);
+      const { data } = await axios.get(
+  `${SERVER_URL}/api/v1/analytics/expiring`,
+  {
+    withCredentials: true,
+    headers: {
+      "Content-Type": "application/json",
+    },
+  }
+);
+
+// 🔑 IMPORTANT FIX
+setInventoryData(Array.isArray(data) ? data : []);
       setLoading(false);
     } catch (error) {
       console.error("Error fetching inventory data:", error);

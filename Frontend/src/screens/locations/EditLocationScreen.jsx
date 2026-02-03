@@ -6,6 +6,8 @@ import LoadingIndicator from "../../components/LoadingIndicator";
 import axios from "axios";
 import { SERVER_URL } from "../../router";
 
+
+
 function EditLocationScreen() {
   const params = useParams();
   const [isLoading, setLoading] = useState(true);
